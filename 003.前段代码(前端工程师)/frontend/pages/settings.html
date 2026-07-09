@@ -1,0 +1,301 @@
+<!DOCTYPE html><html lang="zh-CN" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>财务管家 - 设置</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .scrapbook-card {
+            background: #FFFFFF;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(255, 183, 197, 0.15);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .scrapbook-card:hover {
+            box-shadow: 0 4px 24px rgba(255, 183, 197, 0.25);
+        }
+        .sakura-gradient {
+            background: linear-gradient(135deg, #ffb7c5 0%, #FF8FA3 100%);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #ffb7c5;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#fbb3c1",
+                        "error-container": "#ffdad6",
+                        "status-warning": "#FFAB76",
+                        "error": "#ba1a1a",
+                        "outline": "#837375",
+                        "surface-container-high": "#dee9fd",
+                        "primary-fixed": "#ffd9df",
+                        "outline-variant": "#d6c2c4",
+                        "on-error": "#ffffff",
+                        "on-surface": "#121c2a",
+                        "on-primary-fixed": "#360c19",
+                        "inverse-on-surface": "#ebf1ff",
+                        "accent-coral": "#FF8FA3",
+                        "text-secondary": "#6B7280",
+                        "tertiary-container": "#84dac7",
+                        "on-secondary-container": "#543f83",
+                        "primary": "#864e5a",
+                        "secondary": "#675298",
+                        "background": "#f9f9ff",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed": "#eaddff",
+                        "on-secondary-fixed": "#230851",
+                        "on-secondary-fixed-variant": "#4f3a7f",
+                        "on-primary-container": "#7b4551",
+                        "surface-dim": "#d0daef",
+                        "surface": "#f9f9ff",
+                        "secondary-container": "#c7affd",
+                        "inverse-surface": "#273140",
+                        "inverse-primary": "#fbb3c1",
+                        "pure-white": "#FFFFFF",
+                        "status-alert": "#E84A5F",
+                        "secondary-fixed-dim": "#d1bcff",
+                        "on-tertiary-fixed-variant": "#005045",
+                        "tertiary-fixed": "#9cf3df",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "tertiary": "#006b5c",
+                        "on-primary-fixed-variant": "#6b3743",
+                        "surface-tint": "#864e5a",
+                        "tertiary-fixed-dim": "#80d6c3",
+                        "primary-container": "#ffb7c5",
+                        "on-secondary": "#ffffff",
+                        "surface-container": "#e6eeff",
+                        "on-surface-variant": "#514345",
+                        "surface-container-low": "#eff3ff",
+                        "surface-container-highest": "#d9e3f7",
+                        "on-tertiary-container": "#006053",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#00201b",
+                        "surface-variant": "#d9e3f7",
+                        "surface-bright": "#f9f9ff",
+                        "surface-pink": "#FFF0F3",
+                        "on-background": "#121c2a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "unit": "4px",
+                        "xl": "32px",
+                        "xs": "4px",
+                        "container-padding": "20px",
+                        "sm": "8px",
+                        "gutter": "12px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Plus Jakarta Sans"],
+                        "body-sm": ["Plus Jakarta Sans"],
+                        "display-currency": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "body-sm": ["12px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "display-currency": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "body-lg": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "headline-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background min-h-screen text-on-surface custom-scrollbar">
+<!-- Top Navigation Anchor -->
+<header class="w-full top-0 sticky z-50 bg-background/80 backdrop-blur-md">
+<div class="flex justify-between items-center px-container-padding py-md max-w-[600px] mx-auto">
+<a href="index.html" class="flex items-center gap-sm hover:opacity-80 transition-opacity">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img class="w-full h-full object-cover" data-alt="A soft, professional portrait of a friendly person in a warm, light-mode setting. The style is bright and airy with Sakura Pink accents, reflecting a sense of personal organization and financial mindfulness. High-quality digital photography with a gentle depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRi_eizUG9GgyOcCltc5z0ddNDnN6eLqk__saePWQFiCo_1tBMkAXnjWEK0d0xi_fk0KIhr4TE1z-SYiUOyfvz7ITeM9gSXASv9oaFfChtd7yfdnERqyHvJcJGklbTgjifsekaadfK72luInc1xnz4ti_QF21L6ijjthSwJ03RweXdRABynk9WCrlPOMmn9s27cx4Xi0azLkU4Fw5dgk2ooxnzDp5Qo8uEw_WdwGcGaXGb_CruDqi_eVcLnkRPSzRxZJUsHGcpBQE9">
+</div>
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary">财务管家</h1>
+</a>
+<button class="material-symbols-outlined text-primary hover:bg-surface-pink p-2 rounded-full transition-colors active:scale-95">redeem</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="max-w-[600px] mx-auto px-container-padding pb-32 pt-md space-y-lg">
+<!-- User Profile Section -->
+<section class="scrapbook-card p-md flex items-center justify-between">
+<div class="flex items-center gap-md">
+<div class="relative group">
+<div class="w-16 h-16 rounded-full sakura-gradient flex items-center justify-center p-0.5">
+<div class="w-full h-full rounded-full overflow-hidden bg-white">
+<img class="w-full h-full object-cover" data-alt="Close-up of a stylish user profile picture in a digital scrapbook interface. The image features soft pastel lighting, high-end textures, and a warm, inviting atmosphere consistent with a Japanese minimalism aesthetic. Clean lines and modern digital art style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBemEzJtoAw1aCHDzAGJzonY9NHwTOOSld7_-G-rX2XyqPnt3cimAjFSXwRwg7_ZJpV2Y8QdI8033Rs7g0VFwLH1qHeDJVkefVGvw9uw0JACaq5N8lNIqhTXd7kEPF2nQSUfKhIsObqrv_XKFTSO7DAGZzZBbD_g4XIy0N4tXWLDYm-RkcATNK8uZnT9RqJG9Z0jFSZ6o5-vDhoujRDrihzzclSH7ZZ65H3UmH-LmJxWTq4hxsfQmL-iSpv-dd9zJduG1lXu2O1_4Dg">
+</div>
+</div>
+<button class="absolute bottom-0 right-0 bg-primary-container text-on-primary-container rounded-full p-1 border-2 border-white material-symbols-outlined text-[14px]">edit</button>
+</div>
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">木子李</h2>
+<p class="font-body-sm text-body-sm text-text-secondary">记账第 365 天 • 坚持就是胜利</p>
+</div>
+</div>
+<div class="text-right">
+<span class="inline-block px-sm py-1 rounded-full bg-primary-container/20 text-primary font-label-caps text-label-caps">VIP 会员</span>
+</div>
+</section>
+<!-- Budget Management Section -->
+<section class="scrapbook-card p-md space-y-md">
+<div class="flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md text-on-surface">本月预算</h3>
+<button class="text-primary font-body-lg text-body-lg flex items-center gap-xs">
+                    调整 <span class="material-symbols-outlined text-[18px]">settings_suggest</span>
+</button>
+</div>
+<div class="space-y-sm">
+<div class="flex justify-between items-end">
+<div class="space-y-xs">
+<p class="font-body-sm text-body-sm text-text-secondary">已支出 75%</p>
+<p class="font-display-currency text-display-currency text-primary">¥ 3,750.00</p>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary">总预算 ¥ 5,000.00</p>
+</div>
+<div class="w-full h-3 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full sakura-gradient rounded-full" style="width: 75%"></div>
+</div>
+<p class="font-body-sm text-body-sm text-status-warning flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">info</span>
+                    距离月度目标还剩 ¥ 1,250.00，请合理分配。
+                </p>
+</div>
+</section>
+<!-- Menu Grid -->
+<div class="grid grid-cols-1 gap-md">
+<!-- Category Management -->
+<button class="scrapbook-card p-md flex items-center justify-between group active:scale-95 transition-transform text-left">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-secondary-container/30 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">category</span>
+</div>
+<div>
+<p class="font-headline-md text-headline-md">分类管理</p>
+<p class="font-body-sm text-body-sm text-text-secondary">自定义你的收支标签</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+<!-- Data Export -->
+<button class="scrapbook-card p-md flex items-center justify-between group active:scale-95 transition-transform text-left">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-tertiary-container/30 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">ios_share</span>
+</div>
+<div>
+<p class="font-headline-md text-headline-md">数据导出</p>
+<p class="font-body-sm text-body-sm text-text-secondary">导出 Excel/CSV 格式报表</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+<!-- About Us -->
+<button class="scrapbook-card p-md flex items-center justify-between group active:scale-95 transition-transform text-left">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-container/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">favorite</span>
+</div>
+<div>
+<p class="font-headline-md text-headline-md">关于我们</p>
+<p class="font-body-sm text-body-sm text-text-secondary">版本 v2.4.0 • 发现更多故事</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+</div>
+<!-- Logout Action -->
+<a href="login.html" class="w-full py-md rounded-xl border-2 border-primary-container text-primary font-headline-md text-headline-md hover:bg-surface-pink transition-colors active:scale-95 flex justify-center items-center">退出登录</a>
+</main>
+<!-- Unified Floating Bottom Navigation -->
+<nav class="fixed bottom-0 left-1/2 -translate-x-1/2 z-50 px-md pb-md w-full max-w-[600px]">
+<div class="max-w-[800px] mx-auto bg-pure-white/85 backdrop-blur-[16px] rounded-t-[32px] rounded-b-[32px] shadow-[0_-4px_24px_rgba(255,183,197,0.2)] border border-white/40 px-md relative">
+  <div class="grid grid-cols-5 items-center h-20">
+    <a class="flex flex-col items-center justify-center gap-xs text-on-surface-variant hover:text-primary transition-all active:scale-95" href="index.html">
+      <span class="material-symbols-outlined text-[28px]">home</span>
+      <span class="text-[11px] font-medium">首页</span>
+    </a>
+    <a class="flex flex-col items-center justify-center gap-xs text-on-surface-variant hover:text-primary transition-all active:scale-95" href="statistics.html">
+      <span class="material-symbols-outlined text-[28px]">bar_chart</span>
+      <span class="text-[11px] font-medium">统计</span>
+    </a>
+    <div class="relative flex justify-center">
+      <a class="absolute -top-10 w-16 h-16 bg-gradient-to-br from-primary-container to-accent-coral text-pure-white rounded-full shadow-[0_8px_24px_rgba(255,143,163,0.4)] flex items-center justify-center active:scale-90 hover:scale-105 transition-all" href="add-expense.html">
+        <span class="material-symbols-outlined text-[36px]">add</span>
+      </a>
+    </div>
+    <a href="search.html" class="flex flex-col items-center justify-center gap-xs text-on-surface-variant hover:text-primary transition-all active:scale-95">
+      <span class="material-symbols-outlined text-[28px]">search</span>
+      <span class="text-[11px] font-medium">搜索</span>
+    </a>
+    <a class="flex flex-col items-center justify-center gap-xs text-primary transition-all active:scale-95" href="settings.html">
+      <span class="material-symbols-outlined text-[28px] fill-[1]">settings</span>
+      <span class="text-[11px] font-bold">设置</span>
+    </a>
+  </div>
+</div>
+</nav>
+<script>
+        function handleLogout() {
+            if (confirm('确定要退出登录吗？您的数据已安全云同步。')) {
+                console.log('Logging out...');
+                // Integration logic here
+                document.body.style.opacity = '0.5';
+                setTimeout(() => location.reload(), 500);
+            }
+        }
+
+        // Simple parallax or atmospheric effects can be added here
+        document.addEventListener('mousemove', (e) => {
+            const moveX = (e.clientX - window.innerWidth / 2) * 0.01;
+            const moveY = (e.clientY - window.innerHeight / 2) * 0.01;
+            // Add subtle motion to scrapbook elements if desired
+        });
+    </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body></html>

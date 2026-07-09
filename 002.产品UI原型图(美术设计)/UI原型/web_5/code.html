@@ -1,0 +1,496 @@
+<!DOCTYPE html><html lang="zh-CN" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>统计报表 - 财务管家</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #f9f9ff 0%, #FFF0F3 100%);
+            min-height: 100vh;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 24px rgba(255, 183, 197, 0.15);
+        }
+        .chart-container {
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+        .chart-container:hover {
+            transform: translateY(-4px);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ffb7c5;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#fbb3c1",
+                        "error-container": "#ffdad6",
+                        "status-warning": "#FFAB76",
+                        "error": "#ba1a1a",
+                        "outline": "#837375",
+                        "surface-container-high": "#dee9fd",
+                        "primary-fixed": "#ffd9df",
+                        "outline-variant": "#d6c2c4",
+                        "on-error": "#ffffff",
+                        "on-surface": "#121c2a",
+                        "on-primary-fixed": "#360c19",
+                        "inverse-on-surface": "#ebf1ff",
+                        "accent-coral": "#FF8FA3",
+                        "text-secondary": "#6B7280",
+                        "tertiary-container": "#84dac7",
+                        "on-secondary-container": "#543f83",
+                        "primary": "#864e5a",
+                        "secondary": "#675298",
+                        "background": "#f9f9ff",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed": "#eaddff",
+                        "on-secondary-fixed": "#230851",
+                        "on-secondary-fixed-variant": "#4f3a7f",
+                        "on-primary-container": "#7b4551",
+                        "surface-dim": "#d0daef",
+                        "surface": "#f9f9ff",
+                        "secondary-container": "#c7affd",
+                        "inverse-surface": "#273140",
+                        "inverse-primary": "#fbb3c1",
+                        "pure-white": "#FFFFFF",
+                        "status-alert": "#E84A5F",
+                        "secondary-fixed-dim": "#d1bcff",
+                        "on-tertiary-fixed-variant": "#005045",
+                        "tertiary-fixed": "#9cf3df",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "tertiary": "#006b5c",
+                        "on-primary-fixed-variant": "#6b3743",
+                        "surface-tint": "#864e5a",
+                        "tertiary-fixed-dim": "#80d6c3",
+                        "primary-container": "#ffb7c5",
+                        "on-secondary": "#ffffff",
+                        "surface-container": "#e6eeff",
+                        "on-surface-variant": "#514345",
+                        "surface-container-low": "#eff3ff",
+                        "surface-container-highest": "#d9e3f7",
+                        "on-tertiary-container": "#006053",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#00201b",
+                        "surface-variant": "#d9e3f7",
+                        "surface-bright": "#f9f9ff",
+                        "surface-pink": "#FFF0F3",
+                        "on-background": "#121c2a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "unit": "4px",
+                        "xl": "32px",
+                        "xs": "4px",
+                        "container-padding": "20px",
+                        "sm": "8px",
+                        "gutter": "12px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Plus Jakarta Sans"],
+                        "body-sm": ["Plus Jakarta Sans"],
+                        "display-currency": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "body-sm": ["12px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "display-currency": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "body-lg": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "headline-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface overflow-x-hidden pb-24">
+<!-- Top Navigation Bar -->
+<header class="w-full top-0 sticky z-50 bg-background/80 backdrop-blur-md">
+<div class="flex justify-between items-center px-container-padding py-md max-w-[1200px] mx-auto">
+<a href="{{DATA:SCREEN:SCREEN_12}}" class="flex items-center gap-md hover:opacity-80 transition-opacity">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img class="w-full h-full object-cover" data-alt="A profile photo of a friendly young woman in a cozy, soft-lit home office environment. She is smiling warmly at the camera. The background is slightly blurred with soft pastel pink and white tones, matching a gentle aesthetic of digital scrapbooking and financial mindfulness." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmo0k6tyDd9kIiSgPQ7FVFvGSzLbELucJ2skMxMVMIL8TY6t2Z70ZjXRqLoi9vnWu-5B8HL2JpMN_D-EfTujVVXy0f6L5bWZvpN-8OB-VGQpt_G_h51Lpx2eC573HIEXIjaziVpVJ3GNE210MQ9YsQ2vvTIgQvH9KoIIS7CkAnT8IG7905lQaIm53ZvZY8SEjmgB42ZNh-iCbe6PvITPiwu5bRoVNm3yEVTJTO8zVyQYKO_PafHwaMV0t1T9jfaz55TvhzvJ0_mMk8">
+</div>
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary">财务管家</h1>
+</a>
+
+<button class="material-symbols-outlined text-primary p-2 hover:bg-surface-pink rounded-full transition-colors active:scale-95">
+                redeem
+            </button>
+</div>
+</header>
+<main class="max-w-[1200px] mx-auto px-container-padding py-lg pb-32">
+<!-- Dashboard Header -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-xl gap-md">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-xs">收支统计报表</h2>
+<p class="text-text-secondary font-body-sm">掌握每一分钱的去向，开启财务自由之路</p>
+</div>
+<div class="flex items-center gap-sm bg-pure-white p-1 rounded-full shadow-sm">
+<button class="px-md py-sm rounded-full font-label-caps text-label-caps bg-primary-container text-on-primary-container transition-all">2023年10月</button>
+<button class="px-md py-sm rounded-full font-label-caps text-label-caps text-on-surface-variant hover:bg-surface-pink transition-all">2023年09月</button>
+<button class="px-md py-sm rounded-full font-label-caps text-label-caps text-on-surface-variant hover:bg-surface-pink transition-all">2023年08月</button>
+<button class="material-symbols-outlined text-on-surface-variant p-1 rounded-full hover:bg-surface-pink transition-all">calendar_month</button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-lg">
+<!-- Summary Stats -->
+<div class="md:col-span-4 flex flex-col gap-lg">
+<div class="glass-card rounded-xl p-lg flex flex-col justify-between h-40">
+<span class="font-label-caps text-label-caps text-text-secondary uppercase">本月总支出</span>
+<div class="flex items-baseline gap-xs">
+<span class="text-primary font-display-currency text-display-currency">¥</span>
+<span class="text-primary font-display-currency text-display-currency" id="total-expense">4,280.00</span>
+</div>
+<div class="flex items-center gap-xs text-status-alert font-body-sm">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span class="">较上月增长 12.5%</span>
+</div>
+</div>
+<div class="glass-card rounded-xl p-lg flex flex-col justify-between h-40">
+<span class="font-label-caps text-label-caps text-text-secondary uppercase">本月总收入</span>
+<div class="flex items-baseline gap-xs">
+<span class="text-tertiary font-display-currency text-display-currency">¥</span>
+<span class="text-tertiary font-display-currency text-display-currency">12,500.00</span>
+</div>
+<div class="flex items-center gap-xs text-tertiary font-body-sm">
+<span class="material-symbols-outlined text-sm">trending_down</span>
+<span class="">较上月减少 2.1%</span>
+</div>
+</div>
+<!-- Financial Tips Card -->
+<div class="bg-gradient-to-br from-primary-container to-accent-coral rounded-xl p-lg text-pure-white shadow-lg overflow-hidden relative group">
+<div class="absolute -right-4 -bottom-4 opacity-20 group-hover:scale-110 transition-transform duration-500">
+<span class="material-symbols-outlined !text-[80px]">lightbulb</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-sm flex items-center gap-xs">
+<span class="material-symbols-outlined">auto_awesome</span>
+                        理财小建议
+                    </h3>
+<p class="font-body-lg leading-relaxed mb-md">
+                        本月你在“餐饮外卖”上的支出超过了预算 15%。尝试在下周自己下厨，不仅更健康，还能省下约 ¥300 元用于储蓄哦！
+                    </p>
+<button class="bg-pure-white text-accent-coral px-md py-sm rounded-full font-label-caps text-label-caps shadow-md hover:shadow-xl transition-all active:scale-95">
+                        查看详情
+                    </button>
+</div>
+</div>
+<!-- Spending Trends (Area Chart Placeholder) -->
+<div class="md:col-span-8 glass-card rounded-xl p-lg flex flex-col">
+<div class="flex justify-between items-center mb-lg">
+<h3 class="font-headline-md text-headline-md text-primary">每日消费趋势</h3>
+<div class="flex gap-sm">
+<span class="flex items-center gap-xs font-label-caps text-[10px] text-text-secondary">
+<span class="w-3 h-3 rounded-full bg-accent-coral"></span> 支出
+                        </span>
+</div>
+</div>
+<div class="flex-grow flex items-end justify-between h-64 gap-2 px-md">
+<!-- Fake Bars representing daily trend with Sakura glow -->
+<div class="w-full bg-primary-container/20 rounded-t-lg relative group h-[40%]" title="Oct 1">
+<div class="absolute bottom-0 w-full bg-accent-coral rounded-t-lg h-full group-hover:brightness-110 transition-all"></div>
+</div>
+<div class="w-full bg-primary-container/20 rounded-t-lg relative group h-[65%]" title="Oct 5">
+<div class="absolute bottom-0 w-full bg-accent-coral rounded-t-lg h-full group-hover:brightness-110 transition-all"></div>
+</div>
+<div class="w-full bg-primary-container/20 rounded-t-lg relative group h-[30%]" title="Oct 10">
+<div class="absolute bottom-0 w-full bg-accent-coral rounded-t-lg h-full group-hover:brightness-110 transition-all"></div>
+</div>
+<div class="w-full bg-primary-container/20 rounded-t-lg relative group h-[85%]" title="Oct 15">
+<div class="absolute bottom-0 w-full bg-accent-coral rounded-t-lg h-full group-hover:brightness-110 transition-all shadow-[0_0_12px_rgba(255,143,163,0.4)]"></div>
+</div>
+<div class="w-full bg-primary-container/20 rounded-t-lg relative group h-[50%]" title="Oct 20">
+<div class="absolute bottom-0 w-full bg-accent-coral rounded-t-lg h-full group-hover:brightness-110 transition-all"></div>
+</div>
+<div class="w-full bg-primary-container/20 rounded-t-lg relative group h-[45%]" title="Oct 25">
+<div class="absolute bottom-0 w-full bg-accent-coral rounded-t-lg h-full group-hover:brightness-110 transition-all"></div>
+</div>
+<div class="w-full bg-primary-container/20 rounded-t-lg relative group h-[70%]" title="Oct 30">
+<div class="absolute bottom-0 w-full bg-accent-coral rounded-t-lg h-full group-hover:brightness-110 transition-all"></div>
+</div>
+</div>
+<div class="flex justify-between mt-md px-md text-label-caps text-text-secondary">
+<span class="">10/01</span>
+<span class="">10/08</span>
+<span class="">10/15</span>
+<span class="">10/22</span>
+<span class="">10/31</span>
+</div>
+</div>
+<!-- Spending Categories (Donut Chart) -->
+<div class="md:col-span-6 glass-card rounded-xl p-lg flex flex-col min-h-[400px]">
+<h3 class="font-headline-md text-headline-md text-primary mb-xl">支出分类占比</h3>
+<div class="flex-grow flex flex-col md:flex-row items-center justify-around gap-lg">
+<!-- SVG Donut Chart -->
+<div class="relative w-48 h-48">
+<svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+<circle cx="18" cy="18" fill="transparent" r="16" stroke="#FEE2E2" stroke-width="4"></circle>
+<circle cx="18" cy="18" fill="transparent" r="16" stroke="#FF8FA3" stroke-dasharray="45, 100" stroke-linecap="round" stroke-width="4"></circle>
+<circle cx="18" cy="18" fill="transparent" r="16" stroke="#c7affd" stroke-dasharray="25, 100" stroke-dashoffset="-45" stroke-linecap="round" stroke-width="4"></circle>
+<circle cx="18" cy="18" fill="transparent" r="16" stroke="#84dac7" stroke-dasharray="15, 100" stroke-dashoffset="-70" stroke-linecap="round" stroke-width="4"></circle>
+<circle cx="18" cy="18" fill="transparent" r="16" stroke="#FFAB76" stroke-dasharray="15, 100" stroke-dashoffset="-85" stroke-linecap="round" stroke-width="4"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-text-secondary font-label-caps text-[10px]">本月总计</span>
+<span class="text-primary font-headline-md text-headline-md">4,280</span>
+</div>
+</div>
+<!-- Legend -->
+<div class="grid grid-cols-1 gap-sm w-full md:w-auto">
+<div class="flex items-center justify-between gap-xl">
+<div class="flex items-center gap-sm">
+<span class="w-3 h-3 rounded-full bg-accent-coral"></span>
+<span class="font-body-lg text-on-surface">餐饮美食</span>
+</div>
+<span class="font-label-caps text-text-secondary">45%</span>
+</div>
+<div class="flex items-center justify-between gap-xl">
+<div class="flex items-center gap-sm">
+<span class="w-3 h-3 rounded-full bg-secondary-container"></span>
+<span class="font-body-lg text-on-surface">交通出行</span>
+</div>
+<span class="font-label-caps text-text-secondary">25%</span>
+</div>
+<div class="flex items-center justify-between gap-xl">
+<div class="flex items-center gap-sm">
+<span class="w-3 h-3 rounded-full bg-tertiary-container"></span>
+<span class="font-body-lg text-on-surface">购物娱乐</span>
+</div>
+<span class="font-label-caps text-text-secondary">15%</span>
+</div>
+<div class="flex items-center justify-between gap-xl">
+<div class="flex items-center gap-sm">
+<span class="w-3 h-3 rounded-full bg-status-warning"></span>
+<span class="font-body-lg text-on-surface">日常缴费</span>
+</div>
+<span class="font-label-caps text-text-secondary">15%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Income vs Expense (Comparison Bar) -->
+<div class="md:col-span-6 glass-card rounded-xl p-lg flex flex-col min-h-[400px]">
+<h3 class="font-headline-md text-headline-md text-primary mb-xl">收支对比 (近6个月)</h3>
+<div class="flex-grow flex items-end justify-between gap-md h-full px-md mt-lg">
+<!-- May -->
+<div class="flex-1 flex flex-col items-center gap-xs group">
+<div class="w-full flex justify-center gap-1 items-end h-48">
+<div class="w-3 bg-tertiary/40 rounded-t-full h-[80%] group-hover:h-[82%] transition-all"></div>
+<div class="w-3 bg-accent-coral rounded-t-full h-[40%] group-hover:h-[42%] transition-all"></div>
+</div>
+<span class="text-label-caps text-text-secondary">5月</span>
+</div>
+<!-- June -->
+<div class="flex-1 flex flex-col items-center gap-xs group">
+<div class="w-full flex justify-center gap-1 items-end h-48">
+<div class="w-3 bg-tertiary/40 rounded-t-full h-[75%] group-hover:h-[77%] transition-all"></div>
+<div class="w-3 bg-accent-coral rounded-t-full h-[45%] group-hover:h-[47%] transition-all"></div>
+</div>
+<span class="text-label-caps text-text-secondary">6月</span>
+</div>
+<!-- July -->
+<div class="flex-1 flex flex-col items-center gap-xs group">
+<div class="w-full flex justify-center gap-1 items-end h-48">
+<div class="w-3 bg-tertiary/40 rounded-t-full h-[90%] group-hover:h-[92%] transition-all"></div>
+<div class="w-3 bg-accent-coral rounded-t-full h-[35%] group-hover:h-[37%] transition-all"></div>
+</div>
+<span class="text-label-caps text-text-secondary">7月</span>
+</div>
+<!-- Aug -->
+<div class="flex-1 flex flex-col items-center gap-xs group">
+<div class="w-full flex justify-center gap-1 items-end h-48">
+<div class="w-3 bg-tertiary/40 rounded-t-full h-[85%] group-hover:h-[87%] transition-all"></div>
+<div class="w-3 bg-accent-coral rounded-t-full h-[55%] group-hover:h-[57%] transition-all"></div>
+</div>
+<span class="text-label-caps text-text-secondary">8月</span>
+</div>
+<!-- Sept -->
+<div class="flex-1 flex flex-col items-center gap-xs group">
+<div class="w-full flex justify-center gap-1 items-end h-48">
+<div class="w-3 bg-tertiary/40 rounded-t-full h-[70%] group-hover:h-[72%] transition-all"></div>
+<div class="w-3 bg-accent-coral rounded-t-full h-[60%] group-hover:h-[62%] transition-all"></div>
+</div>
+<span class="text-label-caps text-text-secondary">9月</span>
+</div>
+<!-- Oct (Current) -->
+<div class="flex-1 flex flex-col items-center gap-xs group">
+<div class="w-full flex justify-center gap-1 items-end h-48">
+<div class="w-3 bg-tertiary rounded-t-full h-[95%] shadow-[0_0_8px_rgba(0,107,92,0.3)]"></div>
+<div class="w-3 bg-accent-coral rounded-t-full h-[38%] shadow-[0_0_8px_rgba(255,143,163,0.3)]"></div>
+</div>
+<span class="text-label-caps text-primary font-bold">10月</span>
+</div>
+</div>
+<div class="flex justify-center gap-lg mt-xl">
+<div class="flex items-center gap-sm">
+<span class="w-4 h-2 rounded-full bg-tertiary/60"></span>
+<span class="font-label-caps text-text-secondary">收入</span>
+</div>
+<div class="flex items-center gap-sm">
+<span class="w-4 h-2 rounded-full bg-accent-coral"></span>
+<span class="font-label-caps text-text-secondary">支出</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Detail Insights -->
+<div class="mt-xl glass-card rounded-xl p-lg">
+<h3 class="font-headline-md text-headline-md text-primary mb-lg">消费排行明细</h3>
+<div class="space-y-md">
+<div class="flex items-center justify-between p-md bg-surface-pink rounded-lg hover:shadow-md transition-shadow">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center text-orange-500">
+<span class="material-symbols-outlined">restaurant</span>
+</div>
+<div>
+<p class="font-body-lg text-on-surface">肯德基午餐</p>
+<p class="font-body-sm text-text-secondary">10月15日 · 餐饮美食</p>
+</div>
+</div>
+<span class="font-headline-md text-status-alert">- ¥45.00</span>
+</div>
+<div class="flex items-center justify-between p-md bg-white rounded-lg border border-primary-container/10 hover:shadow-md transition-shadow">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-500">
+<span class="material-symbols-outlined">shopping_bag</span>
+</div>
+<div>
+<p class="font-body-lg text-on-surface">优衣库针织衫</p>
+<p class="font-body-sm text-text-secondary">10月12日 · 购物娱乐</p>
+</div>
+</div>
+<span class="font-headline-md text-status-alert">- ¥199.00</span>
+</div>
+<div class="flex items-center justify-between p-md bg-white rounded-lg border border-primary-container/10 hover:shadow-md transition-shadow">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center text-purple-500">
+<span class="material-symbols-outlined">directions_car</span>
+</div>
+<div>
+<p class="font-body-lg text-on-surface">滴滴打车</p>
+<p class="font-body-sm text-text-secondary">10月10日 · 交通出行</p>
+</div>
+</div>
+<span class="font-headline-md text-status-alert">- ¥32.50</span>
+</div>
+</div>
+<button class="w-full mt-lg py-md border-t border-primary-container/20 text-primary font-body-lg hover:bg-surface-pink transition-colors">
+                查看全部消费明细
+            </button>
+</div>
+</main>
+<!-- Bottom Navigation for Mobile (Responsive Filter) -->
+<nav class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-[600px] bg-pure-white/80 backdrop-blur-md rounded-[32px] shadow-[0_8px_32px_rgba(255,183,197,0.25)] border border-white/40">
+    <div class="flex justify-around items-center py-3 px-4">
+        <a href="{{DATA:SCREEN:SCREEN_12}}" class="flex flex-col items-center gap-1 text-text-secondary hover:text-primary transition-all duration-300">
+            <span class="material-symbols-outlined">home</span>
+            <span class="text-label-caps font-bold">首页</span>
+        </a>
+        <a href="{{DATA:SCREEN:SCREEN_16}}" class="flex flex-col items-center gap-1 text-primary transition-all duration-300">
+            <span class="material-symbols-outlined">bar_chart</span>
+            <span class="text-label-caps font-bold">统计</span>
+        </a>
+        <a href="{{DATA:SCREEN:SCREEN_10}}" class="bg-gradient-to-br from-accent-coral to-primary text-pure-white rounded-full w-14 h-14 shadow-[0_4px_12px_rgba(255,143,163,0.4)] hover:shadow-[0_6px_20px_rgba(255,143,163,0.6)] hover:scale-110 transition-all active:scale-95 flex items-center justify-center -translate-y-6 border-4 border-pure-white">
+            <span class="material-symbols-outlined">add</span>
+        </a>
+        <a href="#" class="flex flex-col items-center gap-xs text-on-surface-variant hover:text-primary transition-colors group">
+            <span class="material-symbols-outlined">search</span>
+            <span class="text-label-caps font-bold">搜索</span>
+        </a>
+        <a href="{{DATA:SCREEN:SCREEN_4}}" class="flex flex-col items-center gap-xs text-on-surface-variant hover:text-primary transition-colors group">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="text-label-caps font-bold">设置</span>
+        </a>
+    </div>
+</nav>
+<script>
+        // Simple micro-interaction for the total expense counter
+        const counter = document.getElementById('total-expense');
+        let currentVal = 0;
+        const targetVal = 4280;
+        const duration = 1500;
+        const startTime = performance.now();
+
+        function updateCounter(timestamp) {
+            const elapsed = timestamp - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            
+            // Easing function: easeOutExpo
+            const easeProgress = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+            
+            const current = (easeProgress * targetVal).toLocaleString('zh-CN', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+            
+            counter.innerText = current;
+
+            if (progress < 1) {
+                requestAnimationFrame(updateCounter);
+            }
+        }
+
+        // Delay start a bit for visual effect
+        setTimeout(() => {
+            requestAnimationFrame(updateCounter);
+        }, 500);
+
+        // Active tab switching simulation
+        document.querySelectorAll('nav a, nav button').forEach(el => {
+            el.addEventListener('click', (e) => {
+                // In a real app, this would handle routing
+                console.log('Navigated to: ' + (el.innerText || 'Add'));
+            });
+        });
+    </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body></html>

@@ -1,0 +1,460 @@
+/* 每日记账 - 粉色可爱风格全局样式 */
+
+:root {
+  /* 主色板 */
+  --pink-sakura: #FFB7C5;
+  --pink-light: #FFF0F3;
+  --coral-pink: #FF8FA3;
+  --rose-pink: #E84A5F;
+
+  /* 辅助色板 */
+  --lavender: #C9B1FF;
+  --white-cloud: #FFFFFF;
+  --mint-green: #7DD3C0;
+  --moon-gray: #6B7280;
+  --dark-gray: #374151;
+
+  /* 功能色 */
+  --expense-color: #FF8FA3;
+  --income-color: #C9B1FF;
+  --positive-color: #7DD3C0;
+  --warning-color: #E84A5F;
+  --budget-warn: #FFAB76;
+
+  /* 渐变 */
+  --btn-gradient: linear-gradient(135deg, #FFB7C5 0%, #FF8FA3 100%);
+  --bg-gradient: linear-gradient(180deg, #FFF0F3 0%, #FFFFFF 100%);
+  --card-gradient: linear-gradient(135deg, #FFF0F3 0%, #FFE4E8 100%);
+
+  /* 阴影 */
+  --shadow-light: 0 2px 8px rgba(255, 183, 197, 0.2);
+  --shadow-medium: 0 4px 16px rgba(255, 183, 197, 0.3);
+  --shadow-heavy: 0 8px 24px rgba(255, 143, 163, 0.4);
+
+  /* 间距 */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+
+  /* 圆角 */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 24px;
+}
+
+body {
+  background: var(--bg-gradient);
+  min-height: 100vh;
+  color: var(--dark-gray);
+}
+
+/* 金额颜色 */
+.amount-expense {
+  color: var(--expense-color);
+}
+
+.amount-income {
+  color: var(--income-color);
+}
+
+.amount-positive {
+  color: var(--positive-color);
+}
+
+.amount-warning {
+  color: var(--warning-color);
+}
+
+/* 卡片样式 */
+.card {
+  background: var(--white-cloud);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-light);
+  padding: var(--space-md);
+  margin: var(--space-md);
+  transition: all 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-medium);
+  transform: translateY(-2px);
+}
+
+/* 主按钮 */
+.btn-primary {
+  background: var(--btn-gradient);
+  border: none;
+  border-radius: var(--radius-full);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 12px 32px;
+  box-shadow: var(--shadow-medium);
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+
+.btn-primary:active {
+  transform: scale(0.95);
+  box-shadow: var(--shadow-light);
+}
+
+/* 次要按钮 */
+.btn-secondary {
+  background: var(--white-cloud);
+  border: 1.5px solid var(--pink-sakura);
+  border-radius: var(--radius-md);
+  color: var(--coral-pink);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+/* 危险按钮 */
+.btn-danger {
+  background: var(--warning-color);
+  border: none;
+  border-radius: var(--radius-md);
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+/* 页面容器 */
+.page-container {
+  max-width: 100%;
+  min-height: 100vh;
+  padding: var(--space-md);
+  padding-bottom: 80px;
+}
+
+/* 页面标题 */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md);
+  background: var(--pink-light);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  margin-bottom: var(--space-md);
+}
+
+.page-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--dark-gray);
+}
+
+/* 分类图标容器 */
+.category-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--pink-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+/* 底部导航 */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--white-cloud);
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 0;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--moon-gray);
+  text-decoration: none;
+  font-size: 12px;
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  transition: all 0.2s ease;
+}
+
+.nav-item.active {
+  color: var(--coral-pink);
+}
+
+.nav-item-icon {
+  font-size: 24px;
+}
+
+/* 快速操作按钮 */
+.quick-actions {
+  display: flex;
+  gap: var(--space-md);
+  padding: var(--space-md);
+}
+
+.quick-btn {
+  flex: 1;
+  padding: 14px;
+  border-radius: var(--radius-full);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  border: none;
+  transition: all 0.1s ease;
+}
+
+.quick-btn:active {
+  transform: scale(0.95);
+}
+
+.quick-btn-expense {
+  background: var(--btn-gradient);
+  color: white;
+  box-shadow: var(--shadow-medium);
+}
+
+.quick-btn-income {
+  background: var(--white-cloud);
+  border: 1.5px solid var(--lavender);
+  color: var(--lavender);
+}
+
+/* 记录列表项 */
+.record-item {
+  display: flex;
+  align-items: center;
+  padding: var(--space-md);
+  background: var(--white-cloud);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-sm);
+  box-shadow: var(--shadow-light);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.record-item:active {
+  transform: scale(0.98);
+}
+
+.record-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-right: var(--space-md);
+}
+
+.record-info {
+  flex: 1;
+}
+
+.record-category {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--dark-gray);
+  margin-bottom: 4px;
+}
+
+.record-note {
+  font-size: 12px;
+  color: var(--moon-gray);
+}
+
+.record-amount {
+  font-size: 16px;
+  font-weight: 600;
+  font-family: 'DIN Alternate', 'Roboto Mono', monospace;
+}
+
+.record-date {
+  font-size: 11px;
+  color: var(--moon-gray);
+  margin-top: 2px;
+  text-align: right;
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--moon-gray);
+}
+
+.empty-icon {
+  font-size: 64px;
+  margin-bottom: var(--space-md);
+}
+
+.empty-text {
+  font-size: 14px;
+}
+
+/* 统计卡片 */
+.stat-card {
+  background: var(--white-cloud);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-light);
+  text-align: center;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--moon-gray);
+  margin-bottom: var(--space-sm);
+}
+
+.stat-value {
+  font-size: 28px;
+  font-weight: 700;
+  font-family: 'DIN Alternate', 'Roboto Mono', monospace;
+}
+
+/* 表单样式 */
+.form-group {
+  margin-bottom: var(--space-lg);
+}
+
+.form-label {
+  font-size: 14px;
+  color: var(--moon-gray);
+  margin-bottom: var(--space-sm);
+  display: block;
+}
+
+.form-input {
+  width: 100%;
+  padding: 14px;
+  border: 1.5px solid #f0f0f0;
+  border-radius: var(--radius-md);
+  font-size: 16px;
+  transition: border-color 0.2s ease;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--pink-sakura);
+}
+
+.amount-input {
+  font-size: 28px;
+  font-weight: 700;
+  font-family: 'DIN Alternate', 'Roboto Mono', monospace;
+  text-align: center;
+  color: var(--dark-gray);
+}
+
+/* 分类选择网格 */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-md);
+  padding: var(--space-sm);
+}
+
+.category-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 8px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: var(--white-cloud);
+}
+
+.category-item:active {
+  transform: scale(0.95);
+}
+
+.category-item.selected {
+  background: var(--pink-light);
+  box-shadow: var(--shadow-light);
+}
+
+.category-item-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--pink-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.category-item.selected .category-item-icon {
+  background: var(--pink-sakura);
+}
+
+.category-item-name {
+  font-size: 11px;
+  color: var(--dark-gray);
+}
+
+/* 预算进度条 */
+.budget-progress {
+  height: 8px;
+  background: #f0f0f0;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: var(--space-sm);
+}
+
+.budget-progress-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.budget-progress-fill.normal {
+  background: var(--mint-green);
+}
+
+.budget-progress-fill.warning {
+  background: var(--budget-warn);
+}
+
+.budget-progress-fill.danger {
+  background: var(--warning-color);
+}
+
+/* van 组件覆盖 */
+.van-button--primary {
+  background: linear-gradient(135deg, #FFB7C5 0%, #FF8FA3 100%) !important;
+  border: none !important;
+}
+
+.van-nav-bar {
+  background: var(--pink-light) !important;
+}
+
+.van-nav-bar__title {
+  color: var(--dark-gray) !important;
+}
+
+.van-tabbar {
+  background: var(--white-cloud) !important;
+}
+
+.van-tabbar-item--active {
+  color: var(--coral-pink) !important;
+}

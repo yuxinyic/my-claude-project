@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>搜索 - 每日记账</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<!-- Theme Configuration -->
+<script>
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "primary-container": "#ffb7c5",
+          "accent-coral": "#FF8FA3",
+          "primary": "#864e5a",
+          "pure-white": "#FFFFFF",
+          "on-surface-variant": "#514345"
+        }
+      }
+    }
+  }
+</script>
+<style>
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: linear-gradient(135deg, #f9f9ff 0%, #FFF0F3 100%);
+    min-height: 100vh;
+  }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+  .search-input {
+    background: white;
+    border: 2px solid #ffb7c5;
+    border-radius: 9999px;
+    padding: 12px 20px 12px 48px;
+    font-size: 16px;
+    width: 100%;
+    transition: all 0.2s ease;
+  }
+  .search-input:focus {
+    outline: none;
+    border-color: #864e5a;
+    box-shadow: 0 0 0 4px rgba(255, 183, 197, 0.2);
+  }
+  .filter-chip {
+    padding: 8px 16px;
+    border-radius: 9999px;
+    background: #FFF0F3;
+    color: #514345;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 2px solid transparent;
+  }
+  .filter-chip:hover,
+  .filter-chip.active {
+    background: #ffb7c5;
+    color: #7b4551;
+  }
+</style>
+</head>
+<body>
+<div class="max-w-[600px] mx-auto px-5 py-8 pb-24">
+  <!-- Header -->
+  <div class="flex items-center justify-between mb-6">
+    <div class="w-10"></div>
+    <h1 class="text-xl font-semibold text-primary">搜索记录</h1>
+    <div class="w-10"></div>
+  </div>
+
+  <!-- Search Input -->
+  <div class="relative mb-6">
+    <span class="material-symbols-outlined absolute left-5 top-1/2 -translate-y-1/2 text-gray-400">search</span>
+    <input type="text" id="searchInput" class="search-input" placeholder="搜索分类或备注...">
+  </div>
+
+  <!-- Filter Chips -->
+  <div class="flex gap-3 mb-6 overflow-x-auto pb-2">
+    <div class="filter-chip active whitespace-nowrap" data-filter="all">全部</div>
+    <div class="filter-chip whitespace-nowrap" data-filter="expense">支出</div>
+    <div class="filter-chip whitespace-nowrap" data-filter="income">收入</div>
+  </div>
+
+  <!-- Search Results -->
+  <div class="space-y-3">
+    <p class="text-center text-gray-400 py-12">输入关键词搜索记账记录</p>
+  </div>
+</div>
+
+<!-- Unified Floating Bottom Navigation -->
+<nav class="fixed bottom-0 left-1/2 -translate-x-1/2 z-50 px-md pb-md w-full max-w-[600px]">
+<div class="max-w-[800px] mx-auto bg-pure-white/85 backdrop-blur-[16px] rounded-t-[32px] rounded-b-[32px] shadow-[0_-4px_24px_rgba(255,183,197,0.2)] border border-white/40 px-md relative">
+  <div class="grid grid-cols-5 items-center h-20">
+    <a class="flex flex-col items-center justify-center gap-xs text-on-surface-variant hover:text-primary transition-all active:scale-95" href="index.html">
+      <span class="material-symbols-outlined text-[28px]">home</span>
+      <span class="text-[11px] font-medium">首页</span>
+    </a>
+    <a class="flex flex-col items-center justify-center gap-xs text-on-surface-variant hover:text-primary transition-all active:scale-95" href="statistics.html">
+      <span class="material-symbols-outlined text-[28px]">bar_chart</span>
+      <span class="text-[11px] font-medium">统计</span>
+    </a>
+    <div class="relative flex justify-center">
+      <a class="absolute -top-10 w-16 h-16 bg-gradient-to-br from-primary-container to-accent-coral text-pure-white rounded-full shadow-[0_8px_24px_rgba(255,143,163,0.4)] flex items-center justify-center active:scale-90 hover:scale-105 transition-all" href="add-expense.html">
+        <span class="material-symbols-outlined text-[36px]">add</span>
+      </a>
+    </div>
+    <a class="flex flex-col items-center justify-center gap-xs text-primary transition-all active:scale-95" href="search.html">
+      <span class="material-symbols-outlined text-[28px] fill-[1]">search</span>
+      <span class="text-[11px] font-bold">搜索</span>
+    </a>
+    <a class="flex flex-col items-center justify-center gap-xs text-on-surface-variant hover:text-primary transition-all active:scale-95" href="settings.html">
+      <span class="material-symbols-outlined text-[28px]">settings</span>
+      <span class="text-[11px] font-medium">设置</span>
+    </a>
+  </div>
+</nav>
+
+<script src="../src/scripts/app.js"></script>
+<script>
+  // Search functionality would be implemented here
+  // Connected to App.getRecords() and filtering
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(powershell -Command \"Get-Command docker -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source\")",
+      "Bash(\"/c/Program Files/Docker/Docker/Docker Desktop.exe\" --version)",
+      "Bash(\"/c/Program Files/Docker/Docker/docker\" --version)",
+      "Bash(ls \"/c/Program Files/Docker/Docker/resources/\"*.exe 2>&1 | grep -i docker)",
+      "Read(//c/Program Files/Docker/Docker/resources/**)",
+      "Bash(cmd /c \"where /r \\\\\"C:\\\\\\\\Program Files\\\\\\\\Docker\\\\\" docker.exe 2>&1\")",
+      "Bash(ls \"/c/Program Files/Docker/Docker/resources/com.docker.backend.exe\" 2>&1)",
+      "Bash(ls \"/c/Program Files/Docker/Docker/resources/bin/\" 2>&1)",
+      "Read(//c/Program Files/Docker/Docker/resources/bin//**)",
+      "Bash(sed -i \"s/Array.from\\(new Uint8Array\\(hashBuffer\\)\\)\\);/Array.from\\(new Uint8Array\\(hashBuffer\\)\\);/g\" \"d:/claude_workspaces/claude-my-project/003.前段代码\\(前端工程师\\)/frontend/assets/js/app.js\")",
+      "Bash(sed -i \"s/.map\\(b => b.toString\\(16\\).padStart\\(2, '0'\\)\\)\\)/.map\\(b => b.toString\\(16\\).padStart\\(2, '0'\\)\\)/g\" \"d:/claude_workspaces/claude-my-project/003.前段代码\\(前端工程师\\)/frontend/assets/js/app.js\")",
+      "Bash(python3 -c ' *)",
+      "Bash(node -e ' *)",
+      "Bash(node --check \"d:/claude_workspaces/claude-my-project/003.前段代码\\(前端工程师\\)/frontend/assets/js/app.js\")",
+      "Bash(mkdir -p \"d:/claude_workspaces/claude-my-project/003.前段代码\\(前端工程师\\)/frontend/assets/css\" \"d:/claude_workspaces/claude-my-project/003.前段代码\\(前端工程师\\)/frontend/assets/js\")"
+    ],
+    "additionalDirectories": [
+      "d:\\claude_workspaces\\claude-my-project\\003.前段代码(前端工程师)\\frontend\\assets"
+    ]
+  }
+}
